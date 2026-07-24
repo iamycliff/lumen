@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #06060a;
+  --bg-elevated: #0c0c12;
+  --border-glass: rgba(255, 255, 255, 0.075);
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(245, 245, 247, 0.62);
+  --text-muted: rgba(245, 245, 247, 0.42);
+  --accent: #8b7cf6;
+  --accent-cyan: #38bdf8;
+  --accent-pink: #e879a9;
+  --accent-green: #34d399;
+  --accent-rose: #fb7185;
+  --radius-card: 1.25rem;
+}
+
+@theme inline {
+  --color-background: var(--bg-deep);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-manrope);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background: var(--bg-deep);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01" on, "cv11" on;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+.font-display {
+  font-family: var(--font-manrope), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 12% -8%, rgba(99, 80, 220, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 92% 8%, rgba(56, 189, 248, 0.1), transparent 50%),
+    radial-gradient(ellipse 45% 35% at 78% 95%, rgba(232, 121, 169, 0.08), transparent 55%),
+    linear-gradient(180deg, #08080e 0%, #06060a 50%, #07070d 100%);
+}
+
+::selection {
+  background: rgba(139, 124, 246, 0.35);
+  color: white;
+}
+
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(99, 80, 180, 0.04) 100%
+  );
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    165deg,
+    rgba(24, 22, 36, 0.92) 0%,
+    rgba(14, 13, 22, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+.advisor-mesh {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(167, 139, 250, 0.42), transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.32), transparent 44%),
+    radial-gradient(circle at 48% 92%, rgba(232, 121, 169, 0.35), transparent 46%),
+    linear-gradient(145deg, #3b2a7a 0%, #1a1834 48%, #0f1424 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.advisor-mesh::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 120deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent 28%
+  );
+  animation: mesh-spin 22s linear infinite;
+}
+
+@keyframes mesh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+}
+
+.mic-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 121, 169, 0.5);
+  animation: pulse-ring 2.6s ease-out infinite;
+}
+
+.mic-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 124, 246, 0.3);
+  animation: pulse-ring 2.6s ease-out infinite 0.55s;
+}
+
+.progress-ticks {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+}
+
+.progress-ticks span {
+  flex: 1;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.progress-ticks span.on {
+  background: linear-gradient(90deg, #38bdf8, #8b7cf6);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
+}
+
+.progress-ticks.magenta span.on {
+  background: linear-gradient(90deg, #e879a9, #8b7cf6);
+  box-shadow: 0 0 8px rgba(232, 121, 169, 0.35);
+}
+
+.nav-pill {
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.nav-pill[data-active="true"] {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  color: white;
+}
+
+.chart-glow .recharts-curve {
+  filter: drop-shadow(0 0 5px rgba(139, 124, 246, 0.55));
+}
+
+.chart-glow .recharts-area-cyan .recharts-curve {
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+}
+
+.section-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.38);
+}
+
+.today-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(139, 124, 246, 0.35), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22), transparent 40%),
+    radial-gradient(circle at 70% 90%, rgba(244, 114, 182, 0.2), transparent 45%),
+    linear-gradient(145deg, rgba(24, 18, 48, 0.95) 0%, rgba(10, 10, 18, 0.92) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.today-hero::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(
+    from 90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent 25%
+  );
+  animation: mesh-spin 28s linear infinite;
+  pointer-events: none;
+}
+
+.plan-glow {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 0 40px rgba(139, 124, 246, 0.08);
+}
+
+.journey-stage {
+  background:
+    radial-gradient(ellipse 50% 40% at 20% 30%, rgba(56, 189, 248, 0.08), transparent 55%),
+    radial-gradient(ellipse 45% 40% at 80% 70%, rgba(244, 114, 182, 0.08), transparent 55%),
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.015) 50%,
+      rgba(99, 80, 180, 0.05) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advisor-mesh::before,
+  .mic-pulse::before,
+  .mic-pulse::after,
+  .today-hero::before {
+    animation: none;
+  }
+}
